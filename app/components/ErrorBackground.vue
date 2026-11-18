@@ -1,98 +1,54 @@
-<!--SAME AS ANIMATED BACKGROUND FOR MAIN BUTTHIS IS FOR ERROR AND FLOATING PETALS ARE TURNED INTO COBWEBS-->
+
 <template>
-    <div class="animation-area">
-        <ul class="web-area">
-            <li v-for="n in 6" :key="n"></li>
-        </ul>
-    </div>
+  <!-- ANIMATED COBWEB BACKGROUND -->
+  <div
+    class="fixed inset-0 z-0 h-full w-full overflow-hidden pointer-events-none
+           bg-linear-to-b from-rose-200 via-rose-300 to-rose-400"
+  >
+    <ul class="absolute inset-0 h-full w-full overflow-hidden">
+      <li
+        v-for="(web, index) in webs"
+        :key="index"
+        class="web absolute bottom-[-150px] block list-none bg-contain bg-no-repeat"
+        :style="{
+          left: web.left,
+          width: web.size,
+          height: web.size,
+          animationDelay: web.delay,
+          animationDuration: web.duration
+        }"
+      ></li>
+    </ul>
+  </div>
 </template>
 
+<script setup>
+const webs = [
+  { left: '12%', size: '30px', delay: '1.5s', duration: '10s' },
+  { left: '86%', size: '80px', delay: '0s', duration: '20s' },
+  { left: '70%', size: '100px', delay: '0s', duration: '5.5s' },
+  { left: '42%', size: '150px', delay: '0s', duration: '15s' },
+  { left: '65%', size: '40px', delay: '0s', duration: '20s' },
+  { left: '15%', size: '110px', delay: '0s', duration: '3.5s' }
+]
+</script>
+
 <style scoped>
-.animation-area {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 0;
-    overflow: hidden;
-    pointer-events: none;
-
-    background: linear-gradient(
-        to bottom,
-        oklch(89.2% 0.058 10.001),
-        oklch(81% 0.117 11.638),
-        oklch(71.2% 0.194 13.428)
-    );
+.web {
+  background-image: url('/images/error/cobweb.png');
+  opacity: 0.45;
+  animation: float-web 20s linear infinite;
 }
 
-.web-area {
-    position: absolute;
-    inset: 0;
-    overflow: hidden;
-}
+@keyframes float-web {
+  0% {
+    transform: translateY(0) rotate(0deg);
+    opacity: 1;
+  }
 
-.web-area li {
-    position: absolute;
-    display: block;
-    list-style: none;
-    background-image: url('/images/error/cobweb.png'); /* COBWEB IMAGE REPLACES THE FLOATING SQUARES */
-    background-size: contain;
-    background-repeat: no-repeat;
-    opacity: 0.45;
-    bottom: -150px;
-    animation: animate 20s linear infinite;
-}
-
-.web-area li:nth-child(1) {
-    left: 12%;
-    width: 30px;
-    height: 30px;
-    animation-delay: 1.5s;
-    animation-duration: 10s;
-}
-
-.web-area li:nth-child(2) {
-    left: 86%;
-    width: 80px;
-    height: 80px;
-}
-
-.web-area li:nth-child(3) {
-    left: 70%;
-    width: 100px;
-    height: 100px;
-    animation-duration: 5.5s;
-}
-
-.web-area li:nth-child(4) {
-    left: 42%;
-    width: 150px;
-    height: 150px;
-    animation-duration: 15s;
-}
-
-.web-area li:nth-child(5) {
-    left: 65%;
-    width: 40px;
-    height: 40px;
-}
-
-.web-area li:nth-child(6) {
-    left: 15%;
-    width: 110px;
-    height: 110px;
-    animation-duration: 3.5s;
-}
-
-@keyframes animate {
-    0% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 1;
-    }
-
-    100% {
-        transform: translateY(-800px) rotate(360deg);
-        opacity: 0;
-    }
+  100% {
+    transform: translateY(-800px) rotate(360deg);
+    opacity: 0;
+  }
 }
 </style>
