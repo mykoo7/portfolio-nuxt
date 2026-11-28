@@ -29,6 +29,7 @@
       </section>
     <!--BUTTON TO GO TO GITHUB DEVELOPER ACTIVITY DASHBOARD ECHART PAGE-->
       <NuxtLink to="github-activity-dashboard" class="inline-flex items-center gap-2 bg-rose-900 text-white px-6 py-3 rounded-xl hover:bg-rose-950 hover:-translate-1 transition duration-300 shadow-lg shadow-rose-950/30">
+        <PhGithubLogo :size="22" weight="fill" />
         Explore My Github Developer Activity
         <span></span>
       </NuxtLink>
@@ -39,6 +40,8 @@
 
 <!--PAGE TITLE-->
 <script setup>
+import { PhGithubLogo } from '@phosphor-icons/vue';
+
 
 /* LINKED TO TECHSTACK COMPONENTS SO THAT IMAGE AND NAME WILL CHANGE */
 const techCategories = [

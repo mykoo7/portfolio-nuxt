@@ -18,6 +18,7 @@
         
     <!--BUTTON TO GO BACK TO TECHSTACK PAGE-->
         <NuxtLink to="/tech-stack" class="btn bg-rose-900 text-white hover:bg-rose-950 border-none rounded-xl">
+            <PhArrowLeft :size="20" weight="bold" />
             Back to Tech Stack
         </NuxtLink>
     </section>
@@ -26,6 +27,7 @@
 <!--PAGE TITLE-->
 <script setup>
 import GithubActivityDashboard from '~/components/GithubActivityDashboard.vue';
+import { PhArrowLeft } from '@phosphor-icons/vue'
 
 useHead({
     title: 'GitHub Activity | Yesha Opon',

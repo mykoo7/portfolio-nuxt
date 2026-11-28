@@ -26,8 +26,9 @@
             <!--BACK TO HOME BUTTON-->
             <button
                 @click="handleError"
-                class="mt-6 rounded-full border-2 border-rose-950 px-6 py-2 text-rose-950 hover:bg-rose-950 hover:text-white transition duration-300"
+                class="mt-6 inline-flex items-center gap-2 rounded-full border-2 border-rose-950 px-6 py-2 text-rose-950 hover:bg-rose-950 hover:text-white transition duration-300"
             >
+                <PhHouse :size="20" weight="fill" />
                 Go Back Home
             </button>
 
@@ -36,6 +37,8 @@
 </template>
 
 <script setup>
+import { PhHouse } from '@phosphor-icons/vue';
+
 
 useHead({
     title: '404 | Page Not Found'
